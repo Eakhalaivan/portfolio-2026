@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Default: Brutalist Dark */
+  --color-background: #080808;
+  --color-surface: #111111;
+  --color-border: #1f1f1f;
+  --color-accent: #e8ff47; /* High-Vis Yellow restored */
+  --color-accent2: #ff4747;
+  --color-text: #f0f0f0;
+  --color-muted: #666666;
+  
+  --background: var(--color-background);
+  --surface: var(--color-surface);
+  --border: var(--color-border);
+  --accent: var(--color-accent);
+  --accent2: var(--color-accent2);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+}
+
+/* Luxury Light Mode Overrides */
+:root:not(.dark) {
+  --color-background: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-border: #e5e5e5;
+  --color-accent: #0066ff; /* Vibrant Royal Blue */
+  --color-accent2: #ff4747;
+  --color-text: #080808;
+  --color-muted: #888888;
+}
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", sans-serif;
+
+  /* Map Tailwind colors to CSS variables so they react to the theme toggle */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+
+  --font-size-display-lg: clamp(5rem, 12vw, 12rem);
+  --font-size-display-md: clamp(3rem, 8vw, 8rem);
+  
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 25s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    @apply selection:bg-accent selection:text-background;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+  }
+}
+
+/* Noise Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Brutalist Precision Borders */
+.border-b-thin {
+  border-bottom: 1px solid var(--border);
+}
+
+.border-thin {
+  border: 1px solid var(--border);
+}
+
+/* Text Outline Effect */
+.text-outline {
+  -webkit-text-stroke: 1px var(--text);
+  color: transparent;
+}
+
+/* Magnetic Cursor Context */
+.cursor-pointer, button, a {
+  cursor: none;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  transition: background-color 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
